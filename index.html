@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小五數學學習平台</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #fff4e5;
+  text-align: center;
+  padding: 20px;
+  color: #59351c;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 24px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 5px 20px #0001;
+}
+.question {
+  font-size: 42px;
+  margin: 30px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+}
+.top {
+  border-bottom: 2px solid;
+}
+input, button {
+  font-size: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 8px;
+}
+input {
+  width: 80%;
+  border: 2px solid #ddd;
+}
+button {
+  background: #d96d16;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#feedback {
+  min-height: 32px;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🌱 JVSJ 愛心小農夫</h1>
+  <h2>分數乘法挑戰</h2>
+
+  <p>計算以下題目</p>
+
+  <div class="question">
+    <span class="fraction">
+      <span class="top" id="a">2</span>
+      <span id="b">3</span>
+    </span>
+    ×
+    <span id="c">6</span>
+    = ?
+  </div>
+
+  <input id="answer" type="number"
+    aria-label="答案"
+    placeholder="輸入答案">
+
+  <br>
+  <button onclick="check()">提交答案</button>
+  <button onclick="next()">下一題</button>
+
+  <p id="feedback" role="status"></p>
+</div>
+
+<script>
+let a = 2, b = 3, c = 6;
+
+function check() {
+  const input = document.getElementById("answer");
+  const feedback = document.getElementById("feedback");
+
+  if (input.value.trim() === "") {
+    feedback.textContent = "請先輸入答案！";
+    return;
+  }
+
+  if (Number(input.value) === a * c / b) {
+    feedback.textContent = "🎉 答對了！你真棒！";
+  } else {
+    feedback.textContent = "💪 再試一次！先約分，再相乘。";
+  }
+}
+
+function next() {
+  b = 2 + Math.floor(Math.random() * 7);
+  a = 1 + Math.floor(Math.random() * (b - 1));
+  c = b * (1 + Math.floor(Math.random() * 3));
+
+  document.getElementById("a").textContent = a;
+  document.getElementById("b").textContent = b;
+  document.getElementById("c").textContent = c;
+  document.getElementById("answer").value = "";
+  document.getElementById("feedback").textContent = "";
+}
+</script>
+</body>
+</html>
