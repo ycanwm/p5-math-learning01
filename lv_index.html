@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>5D 班分數乘法：三層能力互動練習｜5D 數學提昇計劃</title>
+  <style>
+    :root {
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-light: #ccfbf1;
+      --accent-soft: #f0fdfa;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body[data-tier="L1"] {
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-light: #ccfbf1;
+      --accent-soft: #f0fdfa;
+    }
+    body[data-tier="L2"] {
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --accent-light: #dbeafe;
+      --accent-soft: #eff6ff;
+    }
+    body[data-tier="L3"] {
+      --accent: #6d28d9;
+      --accent-dark: #5b21b6;
+      --accent-light: #ede9fe;
+      --accent-soft: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+    body.projector-mode { font-size: 122%; }
+
+    button, a, select, input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type="number"], input[type="text"], select { font-size: 16px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tier-tab {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tier-tab:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .tier-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .projector-btn {
+      border: 1.5px solid var(--accent);
+      background: #fff;
+      color: var(--accent-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .projector-btn.on, .projector-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-banner h1 { margin: 0 0 6px 0; font-size: 1.55rem; line-height: 1.3; }
+    .hero-meta { font-size: 0.95rem; opacity: 0.94; }
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .tier-section { display: none; }
+    .tier-section.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      margin: 0 0 12px 0;
+      font-size: 1.18rem;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quiz-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+    .quiz-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+    }
+
+    /* Stacked Fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    .frac > .num {
+      padding: 0 5px 2px 5px;
+      border-bottom: 2px solid currentColor;
+      min-width: 1.25em;
+      text-align: center;
+      display: block;
+    }
+    .frac > .den {
+      padding: 2px 5px 0 5px;
+      min-width: 1.25em;
+      text-align: center;
+      display: block;
+    }
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 700;
+    }
+    .mixed > .whole {
+      margin-right: 2px;
+      font-size: 1.12em;
+      line-height: 1;
+    }
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .op { margin: 0 3px; font-weight: 700; }
+
+    .cancel-wrap { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel-wrap .strike { position: relative; display: inline-block; color: #64748b; }
+    .cancel-wrap .strike::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 2.4px;
+      background: #dc2626;
+      transform: rotate(-22deg);
+      border-radius: 2px;
+    }
+    .cancel-wrap .reduced {
+      color: #dc2626;
+      font-size: 0.72em;
+      font-weight: 800;
+      vertical-align: super;
+      margin-left: 2px;
+    }
+    .cancel-wrap .reduced-down {
+      color: #dc2626;
+      font-size: 0.72em;
+      font-weight: 800;
+      vertical-align: sub;
+      margin-left: 2px;
+    }
+
+    /* 疊式輸入框 */
+    .frac-input-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      vertical-align: middle;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+    .frac-input-box input {
+      width: 54px;
+      height: 36px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .frac-input-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .frac-input-bar {
+      width: 58px;
+      height: 3px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    .whole-input { width: 54px !important; height: 44px !important; }
+    .inline-num-input {
+      width: 82px;
+      height: 40px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--accent-dark);
+      border: 2px solid var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .btn-ok { background: #16a34a; }
+    .btn-ok:hover { background: #15803d; }
+    .btn-err { background: #dc2626; }
+    .btn-err:hover { background: #b91c1c; }
+    .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 8px; }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+      line-height: 1.7;
+    }
+    .feedback.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback.ok { background: var(--ok-bg); color: #14532d; border-left: 5px solid var(--ok); }
+    .feedback.err { background: var(--err-bg); color: #7f1d1d; border-left: 5px solid var(--err); }
+    .feedback.warn { background: var(--warn-bg); color: #78350f; border-left: 5px solid var(--warn); }
+
+    /* 證書與 LL 提示樣式 */
+    .cert-panel {
+      border: 2.5px solid var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+    }
+    .ll-banner {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-left: 6px solid #d97706;
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .cert-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .cert-name-input {
+      padding: 9px 14px;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      min-width: 140px;
+    }
+    .cert-output-wrap { margin-top: 16px; display: none; animation: fadeIn 0.25s ease; }
+    .cert-preview-img {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      display: block;
+      margin: 12px auto;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      border: 2px solid #cbd5e1;
+    }
+    .ll-upload-alert {
+      margin-top: 14px;
+      background: #fff7ed;
+      border: 2.5px solid #ea580c;
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: #7c2d12;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body data-tier="L1">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="tier-tab active" data-tier-btn="L1" onclick="switchTier('L1')">🟢 第一層：基礎鞏固</button>
+      <button type="button" class="tier-tab" data-tier-btn="L2" onclick="switchTier('L2')">🔵 第二層：進階提昇</button>
+      <button type="button" class="tier-tab" data-tier-btn="L3" onclick="switchTier('L3')">🟣 第三層：拔尖挑戰</button>
+    </div>
+    <button type="button" class="projector-btn" id="projector-toggle">🔍 投影放大模式：關</button>
+  </header>
+
+  <main class="container">
+    <!-- 第一層：基礎鞏固 -->
+    <section class="tier-section active" id="tier-L1">
+      <div class="hero-banner">
+        <div>
+          <h1>第一層：基礎鞏固互動練習（保底必拿分）</h1>
+          <div class="hero-meta">5D 班分數乘法｜重點突破：約分位置、帶分數化假分數、三連乘基本格式、「佔幾分之幾」不寫單位</div>
+        </div>
+        <div class="hero-badge">基礎版｜共 10 題</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">甲部：防錯紅綠燈（判斷以下計算步驟是否正確）</h2>
+        <div id="l1-traps"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">乙部：基礎分數乘法計算（答案以整數或最簡分數表示）</h2>
+        <div id="l1-calc"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">丙部：基礎應用題</h2>
+        <div id="l1-app"></div>
+      </div>
+
+      <div id="cert-mount-L1"></div>
+    </section>
+
+    <!-- 第二層：進階提昇 -->
+    <section class="tier-section" id="tier-L2">
+      <div class="hero-banner">
+        <div>
+          <h1>第二層：進階提昇互動練習（突破審題陷阱）</h1>
+          <div class="hero-meta">5D 班分數乘法｜重點突破：估算進位線、大數約分、分配律巧算、隱藏數字詞與篩走干擾資訊</div>
+        </div>
+        <div class="hero-badge">進階版｜共 8 題</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">甲部：估算與數感快篩</h2>
+        <div id="l2-est"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">乙部：進階計算與巧算（答案以整數或最簡分數表示）</h2>
+        <div id="l2-calc"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">丙部：審題陷阱應用題（先自己圈出關鍵數與劃走干擾資料！）</h2>
+        <div id="l2-app"></div>
+      </div>
+
+      <div id="cert-mount-L2"></div>
+    </section>
+
+    <!-- 第三層：拔尖挑戰 -->
+    <section class="tier-section" id="tier-L3">
+      <div class="hero-banner">
+        <div>
+          <h1>第三層：拔尖挑戰互動練習（逆推與跨單元實戰）</h1>
+          <div class="hero-meta">5D 班分數乘法｜重點突破：極值排列、方格逆推、餘下一半倒推、幾何面積、說理比較與壓軸工時</div>
+        </div>
+        <div class="hero-badge">拔尖版｜共 7 題</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">甲部：極值與方格逆推挑戰</h2>
+        <div id="l3-puzzle"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">乙部：逆向倒推與跨單元實戰題</h2>
+        <div id="l3-cross"></div>
+      </div>
+
+      <div id="cert-mount-L3"></div>
+    </section>
+  </main>
+
+  <script>
+    // ========== 共用分數與疊式輸入工具 ==========
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b !== 0) { const t = a % b; a = b; b = t; }
+      return a || 1;
+    }
+    function fracHTML(n, d) {
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+    function mixedHTML(w, n, d) {
+      if (!n || n === 0) return `<span>${w}</span>`;
+      if (!w || w === 0) return fracHTML(n, d);
+      return `<span class="mixed"><span class="whole">${w}</span>${fracHTML(n, d)}</span>`;
+    }
+    function cancelHTML(orig, reduced, isDen = false) {
+      return `<span class="cancel-wrap"><span class="strike">${orig}</span><span class="${isDen ? "reduced-down" : "reduced"}">${reduced}</span></span>`;
+    }
+    function formatMixedHTML(num, den) {
+      const g = gcd(num, den);
+      const sn = num / g, sd = den / g;
+      if (sd === 1) return `<span>${sn}</span>`;
+      if (sn > sd) return mixedHTML(Math.floor(sn / sd), sn % sd, sd);
+      return fracHTML(sn, sd);
+    }
+    function checkFractionAnswer(rawW, rawN, rawD, targetNum, targetDen) {
+      const wStr = String(rawW ?? "").trim();
+      const nStr = String(rawN ?? "").trim();
+      const dStr = String(rawD ?? "").trim();
+      if (wStr === "" && nStr === "" && dStr === "") return { status: "empty", message: "請先輸入你的答案。" };
+      if ((nStr !== "" && dStr === "") || (nStr === "" && dStr !== "")) return { status: "empty", message: "分數部分需要同時填寫分子和分母。" };
+      const w = wStr === "" ? 0 : Number(wStr);
+      const n = nStr === "" ? 0 : Number(nStr);
+      const d = dStr === "" ? 1 : Number(dStr);
+      if (!Number.isInteger(w) || !Number.isInteger(n) || !Number.isInteger(d) || d <= 0 || w < 0 || n < 0) {
+        return { status: "wrong", message: "請輸入正確的正整數（分母不能為 0）。" };
+      }
+      if ((w * d + n) * targetDen !== targetNum * d) {
+        return { status: "wrong", message: "數值未正確，請再檢查約分與計算步驟。" };
+      }
+      const gTarget = gcd(targetNum, targetDen);
+      const bestDen = targetDen / gTarget;
+      if (bestDen === 1) {
+        if (n === 0 && w === targetNum / gTarget) return { status: "exact", message: "完全正確！結果剛好是整數。" };
+        return { status: "unsimplified", message: "數值對了！不過這個結果剛好可以化為一個「整數」，請化簡後只填寫在整數格！" };
+      }
+      if (n === 0) return { status: "wrong", message: "答案包含分數部分，不可只填整數。" };
+      if (n >= d) return { status: "unsimplified", message: "數值對了！但請將假分數化為最簡<strong>帶分數</strong>。" };
+      if (gcd(n, d) !== 1) return { status: "unsimplified", message: "數值對了！但分數部分還未約到<strong>最簡分數</strong>，再約分一次吧！" };
+      return { status: "exact", message: "太棒了！計算完全正確，而且已化為最簡！" };
+    }
+    function renderFracInputHTML(idPrefix) {
+      return `
+        <span class="frac-input-box">
+          <input type="number" min="0" inputmode="numeric" id="${idPrefix}_w" class="whole-input" placeholder="整" aria-label="整數部分">
+          <span class="frac-input-stack">
+            <input type="number" min="0" inputmode="numeric" id="${idPrefix}_n" placeholder="子" aria-label="分子">
+            <span class="frac-input-bar"></span>
+            <input type="number" min="1" inputmode="numeric" id="${idPrefix}_d" placeholder="母" aria-label="分母">
+          </span>
+        </span>
+      `;
+    }
+    function readFracInput(idPrefix) {
+      return {
+        w: document.getElementById(`${idPrefix}_w`).value,
+        n: document.getElementById(`${idPrefix}_n`).value,
+        d: document.getElementById(`${idPrefix}_d`).value
+      };
+    }
+
+    // ========== 共用證書 Canvas 產生器（遵循 courseware-completion-cert Skill）==========
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function drawCertCanvas(data) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext("2d");
+      const accent = data.accentHex || "#0f766e";
+      const pct = data.total > 0 ? Math.round((data.passed / data.total) * 100) : 0;
+
+      ctx.fillStyle = "#fffdf7";
+      ctx.fillRect(0, 0, 1200, 800);
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(24, 24, 1152, 752);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, 1116, 716);
+
+      ctx.fillStyle = accent;
+      roundRectPath(ctx, 64, 62, 1072, 76, 16);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.font = "bold 30px 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.fillText("5D 班 ｜ 分數乘法分層互動練習", 600, 111);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 54px 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.fillText("學習完成度證書", 600, 210);
+
+      ctx.fillStyle = accent;
+      ctx.font = "bold 30px 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.fillText(data.lessonTitle, 600, 260);
+
+      const stuLine = data.stuNo
+        ? `5D 班　　學號：${data.stuNo}　　姓名：${data.stuName}`
+        : `5D 班　　姓名：${data.stuName}`;
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 32px 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+      ctx.fillText(stuLine, 600, 326);
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(180, 352);
+      ctx.lineTo(1020, 352);
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      roundRectPath(ctx, 130, 376, 940, 200, 22);
+      ctx.fill();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = accent;
+      ctx.textAlign = "left";
+      ctx.font = "bold 84px 'PingFang HK', 'Noto Sans TC', sans-serif";
+      ctx.fillText(`${pct}%`, 178, 488);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 22px 'PingFang HK', 'Noto Sans TC', sans-serif";
+      ctx.fillText("練習完成度", 192, 532);
+
+      const barX = 430, barY = 414, barW = 590, barH = 30;
+      ctx.fillStyle = "#e2e8f0";
+      roundRectPath(ctx, barX, barY, barW, barH, 15);
+      ctx.fill();
+      if (pct > 0) {
+        ctx.fillStyle = pct === 100 ? "#16a34a" : accent;
+        roundRectPath(ctx, barX, barY, Math.max(30, (barW * pct) / 100), barH, 15);
+        ctx.fill();
+      }
+
+      let rating = "💪 繼續努力（建議重溫後再挑戰）";
+      if (pct === 100) rating = "🏆 滿分達人 ★★★";
+      else if (pct >= 80) rating = "🌟 表現優秀 ★★☆";
+      else if (pct >= 60) rating = "👍 順利完成 ★☆☆";
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 28px 'PingFang HK', 'Noto Sans TC', sans-serif";
+      ctx.fillText(`答對 ${data.passed} 題（共 ${data.total} 題）　${rating}`, barX, 492);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 22px 'PingFang HK', 'Noto Sans TC', sans-serif";
+      ctx.fillText(`練習範圍：${data.detailText}`, barX, 536);
+
+      ctx.fillStyle = "#64748b";
+      ctx.textAlign = "left";
+      ctx.font = "600 20px 'PingFang HK', 'Noto Sans TC', sans-serif";
+      ctx.fillText(`簽發時間：${data.timestamp}`, 130, 622);
+      ctx.textAlign = "right";
+      ctx.fillText(`證書編號：${data.certId}`, 1070, 622);
+
+      ctx.fillStyle = "#fff7ed";
+      roundRectPath(ctx, 110, 650, 980, 74, 16);
+      ctx.fill();
+      ctx.strokeStyle = "#ea580c";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#c2410c";
+      ctx.textAlign = "center";
+      ctx.font = "bold 28px 'PingFang HK', 'Noto Sans TC', sans-serif";
+      ctx.fillText("📤 請將此完成度證書上載至 LL 平台提交給老師", 600, 697);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function mountCertWidget(mountId, config) {
+      const mount = document.getElementById(mountId);
+      if (!mount) return;
+      const p = `cert_${config.code}`;
+      let latestDataUrl = "";
+
+      mount.innerHTML = `
+        <div class="card cert-panel">
+          <h2 class="card-title">🏅 完成度證書（Cert）與提交指引</h2>
+          <div class="ll-banner">
+            📤 <strong>重要提醒：</strong>完成本層互動練習並按「檢查」後，請在下方輸入姓名產生<strong>完成度證書</strong>，並<strong>將證書圖片上載至 LL</strong> 提交給老師！
+          </div>
+          <div class="cert-form-row">
+            <span class="tag" style="font-size:0.95rem; padding:6px 14px;">班別：5D 班</span>
+            <label style="font-weight:700;">學號（選填）：
+              <input type="text" id="${p}_no" class="cert-name-input" style="min-width:90px; width:100px;" maxlength="6" placeholder="例如 08">
+            </label>
+            <label style="font-weight:700;">學生姓名（必填）：
+              <input type="text" id="${p}_name" class="cert-name-input" maxlength="20" placeholder="請輸入你的姓名">
+            </label>
+            <button type="button" class="btn btn-ok" id="${p}_gen">🏅 產生完成度證書</button>
+          </div>
+          <div class="feedback" id="${p}_fb"></div>
+          <div class="cert-output-wrap" id="${p}_out">
+            <img id="${p}_img" class="cert-preview-img" alt="5D 班學習完成度證書預覽">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:12px;">
+              <button type="button" class="btn" id="${p}_dl">⬇️ 下載證書圖片（PNG）</button>
+            </div>
+            <div class="ll-upload-alert">
+              📤 <strong>請立即將完成度證書上載至 LL：</strong><br>
+              • <strong>電腦用戶</strong>：點擊上方「⬇️ 下載證書圖片（PNG）」儲存檔案後，上載至 <strong>LL</strong>。<br>
+              • <strong>iPad／手機用戶</strong>：可直接<strong>長按上方證書圖片</strong>選擇「儲存到相片」（或直接螢幕截圖），再上載至 <strong>LL</strong> 交功課。
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById(`${p}_gen`).addEventListener("click", () => {
+        const fb = document.getElementById(`${p}_fb`);
+        const out = document.getElementById(`${p}_out`);
+        const stats = config.getStats();
+        if (!stats || stats.attempted === 0) {
+          out.style.display = "none";
+          fb.className = "feedback show warn";
+          fb.innerHTML = "🔒 請先完成上方測試題目並按「檢查」，系統才會計算真實完成度並簽發證書！";
+          return;
+        }
+        const stuName = document.getElementById(`${p}_name`).value.trim();
+        const stuNo = document.getElementById(`${p}_no`).value.trim();
+        if (!stuName) {
+          out.style.display = "none";
+          fb.className = "feedback show warn";
+          fb.innerHTML = "⚠️ 請先輸入你的姓名，以便老師在 <strong>LL</strong> 平台核對你的完成度證書！";
+          document.getElementById(`${p}_name`).focus();
+          return;
+        }
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const timestamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        const pct = stats.total > 0 ? Math.round((stats.passed / stats.total) * 100) : 0;
+        const certId = `5D-${config.code}-${pct}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+
+        latestDataUrl = drawCertCanvas({
+          lessonTitle: config.lessonTitle,
+          accentHex: config.accentHex,
+          stuName,
+          stuNo,
+          passed: stats.passed,
+          total: stats.total,
+          detailText: stats.detailText,
+          timestamp,
+          certId
+        });
+
+        document.getElementById(`${p}_img`).src = latestDataUrl;
+        out.style.display = "block";
+        fb.className = "feedback show ok";
+        fb.innerHTML = `✅ 已成功為 <strong>5D 班 ${stuName}</strong> 產生完成度證書（完成度 <strong>${pct}%</strong>）！請下載或長按儲存圖片，並<strong>上載至 LL</strong>。`;
+      });
+
+      document.getElementById(`${p}_dl`).addEventListener("click", () => {
+        if (!latestDataUrl) return;
+        const stuName = document.getElementById(`${p}_name`).value.trim() || "學生";
+        const a = document.createElement("a");
+        a.href = latestDataUrl;
+        a.download = `5D_${config.code}_${stuName}_完成度證書.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    }
+
+    // ========== 頂部三層切換與投影模式 ==========
+    window.switchTier = function (tierId, updateHash = true) {
+      const valid = ["L1", "L2", "L3"].includes(tierId) ? tierId : "L1";
+      document.body.setAttribute("data-tier", valid);
+      document.querySelectorAll(".tier-section").forEach((s) => s.classList.toggle("active", s.id === `tier-${valid}`));
+      document.querySelectorAll("[data-tier-btn]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tier-btn") === valid));
+      if (updateHash) {
+        try { history.replaceState(null, "", "#" + valid); } catch (e) {}
+      }
+      window.scrollTo(0, 0);
+    };
+
+    (function initShell() {
+      const btn = document.getElementById("projector-toggle");
+      let saved = false;
+      try { saved = localStorage.getItem("5d_tier_proj") === "on"; } catch (e) {}
+      if (saved) {
+        document.body.classList.add("projector-mode");
+        btn.classList.add("on");
+        btn.textContent = "🔍 投影放大模式：開";
+      }
+      btn.addEventListener("click", () => {
+        const isOn = document.body.classList.toggle("projector-mode");
+        btn.classList.toggle("on", isOn);
+        btn.textContent = isOn ? "🔍 投影放大模式：開" : "🔍 投影放大模式：關";
+        try { localStorage.setItem("5d_tier_proj", isOn ? "on" : "off"); } catch (e) {}
+      });
+      const h = (location.hash || "").replace(/^#/, "");
+      if (["L1", "L2", "L3"].includes(h)) window.switchTier(h, false);
+    })();
+
+    // ========== 第一層：基礎鞏固（10 題）==========
+    (() => {
+      const state = { tried: Array(10).fill(false), passed: Array(10).fill(false) };
+
+      const traps = [
+        {
+          qIdx: 0,
+          src: "課本 p.4 第 5 題",
+          expr: `${fracHTML(4, 11)} <span class="op">×</span> <span>2</span> <span class="op">=</span> ${fracHTML(cancelHTML(4, 2, false), 11)} <span class="op">×</span> ${cancelHTML(2, 1, false)} <span class="op">=</span> ${fracHTML(2, 11)}`,
+          correct: false,
+          wrongHint: "整數 2 相當於分子！我們可以把分子和整數約分嗎？",
+          explain: `錯誤！整數只可以和「分母」約分，不可約分子。正確應為 ${fracHTML(4, 11)} × 2 = ${fracHTML(8, 11)}。`
+        },
+        {
+          qIdx: 1,
+          src: "課本 p.16 練習 12 ①",
+          expr: `${fracHTML(2, 5)} <span class="op">×</span> ${fracHTML(3, 5)} <span class="op">=</span> ${fracHTML("2 × 3", 5)} <span class="op">=</span> ${mixedHTML(1, 1, 5)}`,
+          correct: false,
+          wrongHint: "想一想：同分母「相加」才分母不變，那同分母「相乘」呢？",
+          explain: `錯誤！分數相乘必須「分子乘分子、分母乘分母」，應為 ${fracHTML(6, 25)}。`
+        },
+        {
+          qIdx: 2,
+          src: "課本 p.14 第 2 題",
+          expr: `${mixedHTML(2, 2, 5)} <span class="op">×</span> ${fracHTML(1, 6)} <span class="op">=</span> ${fracHTML(cancelHTML(12, 2, false), 5)} <span class="op">×</span> ${fracHTML(1, cancelHTML(6, 1, true))} <span class="op">=</span> ${fracHTML(2, 5)}`,
+          correct: true,
+          wrongHint: "請檢查步驟一有沒有先把帶分數化為假分數，再與 6 約分？",
+          explain: `正確！先把 ${mixedHTML(2, 2, 5)} 化假分數得 ${fracHTML(12, 5)}，再將 12 與 6 約分得 ${fracHTML(2, 5)}。`
+        }
+      ];
+
+      document.getElementById("l1-traps").innerHTML = traps.map((t, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${t.src}</span> 第 ${i + 1} 題</div>
+          <div class="quiz-row" style="justify-content:space-between;">
+            <div class="math-expr">${t.expr}</div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-ok btn-sm" onclick="l1Trap(${i}, true)">✓ 正確</button>
+              <button type="button" class="btn btn-err btn-sm" onclick="l1Trap(${i}, false)">✗ 錯誤</button>
+            </div>
+          </div>
+          <div class="feedback" id="l1_t_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l1Trap = (i, pick) => {
+        const t = traps[i];
+        state.tried[t.qIdx] = true;
+        const ok = pick === t.correct;
+        state.passed[t.qIdx] = ok;
+        const fb = document.getElementById(`l1_t_${i}_fb`);
+        fb.className = `feedback show ${ok ? "ok" : "err"}`;
+        fb.innerHTML = ok ? `✅ 判斷正確！${t.explain}` : `❌ 再想一想！${t.wrongHint}`;
+      };
+
+      const calc = [
+        { qIdx: 3, src: "p.4 堂課", lhs: `${fracHTML(3, 8)} <span class="op">×</span> <span>2</span>`, tn: 3, td: 4, hint: "先把分母 8 與整數 2 同除以 2 約分，再計算。" },
+        { qIdx: 4, src: "p.6 第 4b 題", lhs: `<span>12</span> <span class="op">×</span> ${fracHTML(5, 8)}`, tn: 15, td: 2, hint: "12 和分母 8 同除以 4 約分，計算後記得化為帶分數。" },
+        { qIdx: 5, src: "p.12 第 4 題", lhs: `${fracHTML(3, 4)} <span class="op">×</span> ${fracHTML(2, 9)}`, tn: 1, td: 6, hint: "交叉約分：3 與 9 約、2 與 4 約，再分子乘分子、分母乘分母。" },
+        { qIdx: 6, src: "p.14 第 3b 題", lhs: `${mixedHTML(2, 1, 2)} <span class="op">×</span> ${mixedHTML(1, 4, 5)}`, tn: 9, td: 2, hint: "先把兩個帶分數都化為假分數，再尋找可約分的分子與分母。" },
+        { qIdx: 7, src: "p.19 第 4c 題", lhs: `${fracHTML(5, 7)} <span class="op">×</span> <span>8</span> <span class="op">×</span> ${fracHTML(3, 4)}`, tn: 30, td: 7, hint: "把整數 8 與分母 4 約分後再相乘，最後化為最簡帶分數。" }
+      ];
+
+      document.getElementById("l1-calc").innerHTML = calc.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span> 第 ${i + 4} 題</div>
+          <div class="quiz-row">
+            <div class="math-expr">${q.lhs} <span class="op">=</span></div>
+            ${renderFracInputHTML(`l1_c_${i}`)}
+            <button type="button" class="btn btn-sm" onclick="l1CheckCalc(${i})">檢查</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="l1HintCalc(${i})">提示</button>
+          </div>
+          <div class="feedback" id="l1_c_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l1CheckCalc = (i) => {
+        const q = calc[i];
+        const inp = readFracInput(`l1_c_${i}`);
+        const res = checkFractionAnswer(inp.w, inp.n, inp.d, q.tn, q.td);
+        if (res.status !== "empty") {
+          state.tried[q.qIdx] = true;
+          state.passed[q.qIdx] = res.status === "exact";
+        }
+        const fb = document.getElementById(`l1_c_${i}_fb`);
+        fb.className = `feedback show ${res.status === "exact" ? "ok" : res.status === "unsimplified" ? "warn" : "err"}`;
+        fb.innerHTML = res.message + (res.status === "exact" ? ` 正確答案：${formatMixedHTML(q.tn, q.td)}` : "");
+      };
+
+      window.l1HintCalc = (i) => {
+        const q = calc[i];
+        const fb = document.getElementById(`l1_c_${i}_fb`);
+        fb.className = "feedback show warn";
+        if (!state.tried[q.qIdx]) {
+          fb.innerHTML = "🔒 請先自己試著輸入答案並按「檢查」至少一次，才能解鎖策略提示！";
+          return;
+        }
+        fb.innerHTML = `💡 <strong>策略提示：</strong>${q.hint}`;
+      };
+
+      const apps = [
+        { qIdx: 8, src: "p.20 第 1 題", text: `第 9 題：寵物店有小兔 18 隻，其中 ${fracHTML(1, 6)} 是垂耳兔。寵物店有垂耳兔多少隻？`, unit: "隻", tn: 3, td: 1, hint: "求「18 的六分之一」可直接列乘法算式 18 乘以六分之一，先約分再計。" },
+        { qIdx: 9, src: "p.21 第 4 題", text: `第 10 題：寵物店售賣的籠子中，${fracHTML(1, 4)} 是倉鼠籠，其中的 ${fracHTML(6, 7)} 有跑輪。有跑輪的倉鼠籠<strong>佔全部籠子的幾分之幾</strong>？（問佔幾分之幾，答案不寫單位）`, unit: "", tn: 3, td: 14, hint: "把兩個分數相乘，記得先約分再乘，結果不用寫單位。" }
+      ];
+
+      document.getElementById("l1-app").innerHTML = apps.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span></div>
+          <p style="margin-top:0;">${q.text}</p>
+          <div class="quiz-row">
+            <span>答案：</span>
+            ${renderFracInputHTML(`l1_a_${i}`)}
+            <span>${q.unit}</span>
+            <button type="button" class="btn btn-sm" onclick="l1CheckApp(${i})">檢查</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="l1HintApp(${i})">提示</button>
+          </div>
+          <div class="feedback" id="l1_a_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l1CheckApp = (i) => {
+        const q = apps[i];
+        const inp = readFracInput(`l1_a_${i}`);
+        const res = checkFractionAnswer(inp.w, inp.n, inp.d, q.tn, q.td);
+        if (res.status !== "empty") {
+          state.tried[q.qIdx] = true;
+          state.passed[q.qIdx] = res.status === "exact";
+        }
+        const fb = document.getElementById(`l1_a_${i}_fb`);
+        fb.className = `feedback show ${res.status === "exact" ? "ok" : res.status === "unsimplified" ? "warn" : "err"}`;
+        fb.innerHTML = res.message + (res.status === "exact" ? ` 正確答案：${formatMixedHTML(q.tn, q.td)} ${q.unit}` : "");
+      };
+
+      window.l1HintApp = (i) => {
+        const q = apps[i];
+        const fb = document.getElementById(`l1_a_${i}_fb`);
+        fb.className = "feedback show warn";
+        if (!state.tried[q.qIdx]) {
+          fb.innerHTML = "🔒 請先自己試著輸入答案並按「檢查」至少一次，才能解鎖策略提示！";
+          return;
+        }
+        fb.innerHTML = `💡 <strong>策略提示：</strong>${q.hint}`;
+      };
+
+      mountCertWidget("cert-mount-L1", {
+        code: "L1",
+        lessonTitle: "分層練習（一）：基礎鞏固版",
+        accentHex: "#0f766e",
+        getStats: () => ({
+          passed: state.passed.filter(Boolean).length,
+          attempted: state.tried.filter(Boolean).length,
+          total: 10,
+          detailText: "基礎鞏固練習（辨析 3 ＋ 計算 5 ＋ 應用 2）"
+        })
+      });
+    })();
+
+    // ========== 第二層：進階提昇（8 題）==========
+    (() => {
+      const state = { tried: Array(8).fill(false), passed: Array(8).fill(false) };
+
+      const estData = [
+        {
+          qIdx: 0,
+          src: "p.15 第 4a 題",
+          prompt: `第 1 題：計算 ${mixedHTML(6, 1, 2)} <span class="op">×</span> ${mixedHTML(3, 1, 5)} 時，最合適的<strong>估算算式</strong>是哪一個？`,
+          opts: ["6 × 3 = 18", "7 × 3 = 21", "7 × 4 = 28"],
+          ansIdx: 1,
+          wrongHint: `以 ${fracHTML(1, 2)} 為界線：等於或大於 ${fracHTML(1, 2)} 要進 1，小於 ${fracHTML(1, 2)} 則捨去！`,
+          okMsg: `估算準確！${mixedHTML(6, 1, 2)} 約是 7，${mixedHTML(3, 1, 5)} 約是 3，所以 7 × 3 = 21。`
+        },
+        {
+          qIdx: 1,
+          src: "p.24 單元練習 ⑧",
+          prompt: `第 2 題：不用全部硬算，以下哪道算式的結果<strong>最大</strong>？`,
+          opts: [
+            `25 × ${mixedHTML(1, 2, 15)}`,
+            `${fracHTML(1, 10)} × 39`,
+            `${mixedHTML(6, 1, 2)} × ${mixedHTML(6, 4, 5)}`,
+            `${fracHTML(7, 8)} × ${fracHTML(9, 10)} × 20`
+          ],
+          ansIdx: 2,
+          wrongHint: "試用估算比較四道算式大概各是多少！注意：乘以小於 1 的真分數，積會變小。",
+          okMsg: `數感極佳！${mixedHTML(6, 1, 2)} × ${mixedHTML(6, 4, 5)} 約為 7 × 7 = 49，遠大於其餘三項！`
+        }
+      ];
+
+      document.getElementById("l2-est").innerHTML = estData.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span></div>
+          <p style="margin-top:0;" class="math-expr" style="font-size:1.08rem;">${q.prompt}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            ${q.opts.map((o, oi) => `<button type="button" class="btn btn-outline btn-sm" onclick="l2PickEst(${i}, ${oi})">${o}</button>`).join("")}
+          </div>
+          <div class="feedback" id="l2_e_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l2PickEst = (i, oi) => {
+        const q = estData[i];
+        state.tried[q.qIdx] = true;
+        const ok = oi === q.ansIdx;
+        state.passed[q.qIdx] = ok;
+        const fb = document.getElementById(`l2_e_${i}_fb`);
+        fb.className = `feedback show ${ok ? "ok" : "err"}`;
+        fb.innerHTML = ok ? `✅ ${q.okMsg}` : `❌ 再用估算篩選！${q.wrongHint}`;
+      };
+
+      const calc = [
+        { qIdx: 2, src: "p.6 堂課 ④", lhs: `<span>999</span> <span class="op">×</span> ${fracHTML(2, 9)}`, tn: 222, td: 1, hint: "先把 999 與分母 9 約分，再乘以 2。" },
+        { qIdx: 3, src: "p.19 堂課 ④", lhs: `${fracHTML(4, 9)} <span class="op">×</span> ${mixedHTML(1, 3, 8)} <span class="op">×</span> ${fracHTML(6, 11)}`, tn: 1, td: 3, hint: "先把帶分數化為假分數，再跨分數交叉約分。" },
+        { qIdx: 4, src: "p.15 延伸學習 b", lhs: `${mixedHTML(9, 1, 5)} <span class="op">×</span> ${fracHTML(5, 9)}`, tn: 46, td: 9, hint: "可用分配律把帶分數拆成「整數 ＋ 真分數」分別乘以九分之五，最後化為帶分數。" }
+      ];
+
+      document.getElementById("l2-calc").innerHTML = calc.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span> 第 ${i + 3} 題</div>
+          <div class="quiz-row">
+            <div class="math-expr">${q.lhs} <span class="op">=</span></div>
+            ${renderFracInputHTML(`l2_c_${i}`)}
+            <button type="button" class="btn btn-sm" onclick="l2CheckCalc(${i})">檢查</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="l2HintCalc(${i})">提示</button>
+          </div>
+          <div class="feedback" id="l2_c_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l2CheckCalc = (i) => {
+        const q = calc[i];
+        const inp = readFracInput(`l2_c_${i}`);
+        const res = checkFractionAnswer(inp.w, inp.n, inp.d, q.tn, q.td);
+        if (res.status !== "empty") {
+          state.tried[q.qIdx] = true;
+          state.passed[q.qIdx] = res.status === "exact";
+        }
+        const fb = document.getElementById(`l2_c_${i}_fb`);
+        fb.className = `feedback show ${res.status === "exact" ? "ok" : res.status === "unsimplified" ? "warn" : "err"}`;
+        fb.innerHTML = res.message + (res.status === "exact" ? ` 正確答案：${formatMixedHTML(q.tn, q.td)}` : "");
+      };
+
+      window.l2HintCalc = (i) => {
+        const q = calc[i];
+        const fb = document.getElementById(`l2_c_${i}_fb`);
+        fb.className = "feedback show warn";
+        if (!state.tried[q.qIdx]) {
+          fb.innerHTML = "🔒 請先自己試著輸入答案並按「檢查」至少一次，才能解鎖策略提示！";
+          return;
+        }
+        fb.innerHTML = `💡 <strong>策略提示：</strong>${q.hint}`;
+      };
+
+      const apps = [
+        { qIdx: 5, src: "p.22 練習 13 ⑩", text: `第 6 題：諾言每天喝牛奶 ${fracHTML(1, 4)} 升，他<strong>一星期</strong>共喝牛奶多少升？`, unit: "升", tn: 7, td: 4, hint: "留意題中的隱藏數字詞：「一星期」等於多少天？" },
+        { qIdx: 6, src: "p.22 練習 13 ⑪", text: `第 7 題：李小姐帶松鼠狗做了 ${fracHTML(5, 6)} 小時美容服務，其中<strong>一半</strong>的時間用來剪毛，${fracHTML(1, 5)} 的時間用來修甲。剪毛用了幾小時？`, unit: "小時", tn: 5, td: 12, hint: "把「一半」轉成分數，並篩走與「修甲」有關的干擾資料！" },
+        { qIdx: 7, src: "p.25 單元練習 ⑯", text: `第 8 題：製作一個小花球需用絲帶 ${fracHTML(9, 10)} 米，一個大花球所需絲帶是小花球的 ${mixedHTML(1, 1, 3)} 倍。頌欣製作<strong>一打</strong>大花球，共需用絲帶多少米？`, unit: "米", tn: 72, td: 5, hint: "先算出一個大花球需要多少米，再乘以「一打」代表的個數！" }
+      ];
+
+      document.getElementById("l2-app").innerHTML = apps.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span></div>
+          <p style="margin-top:0;">${q.text}</p>
+          <div class="quiz-row">
+            <span>答案：</span>
+            ${renderFracInputHTML(`l2_a_${i}`)}
+            <span>${q.unit}</span>
+            <button type="button" class="btn btn-sm" onclick="l2CheckApp(${i})">檢查</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="l2HintApp(${i})">提示</button>
+          </div>
+          <div class="feedback" id="l2_a_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l2CheckApp = (i) => {
+        const q = apps[i];
+        const inp = readFracInput(`l2_a_${i}`);
+        const res = checkFractionAnswer(inp.w, inp.n, inp.d, q.tn, q.td);
+        if (res.status !== "empty") {
+          state.tried[q.qIdx] = true;
+          state.passed[q.qIdx] = res.status === "exact";
+        }
+        const fb = document.getElementById(`l2_a_${i}_fb`);
+        fb.className = `feedback show ${res.status === "exact" ? "ok" : res.status === "unsimplified" ? "warn" : "err"}`;
+        fb.innerHTML = res.message + (res.status === "exact" ? ` 正確答案：${formatMixedHTML(q.tn, q.td)} ${q.unit}` : "");
+      };
+
+      window.l2HintApp = (i) => {
+        const q = apps[i];
+        const fb = document.getElementById(`l2_a_${i}_fb`);
+        fb.className = "feedback show warn";
+        if (!state.tried[q.qIdx]) {
+          fb.innerHTML = "🔒 請先自己試著輸入答案並按「檢查」至少一次，才能解鎖策略提示！";
+          return;
+        }
+        fb.innerHTML = `💡 <strong>策略提示：</strong>${q.hint}`;
+      };
+
+      mountCertWidget("cert-mount-L2", {
+        code: "L2",
+        lessonTitle: "分層練習（二）：進階提昇版",
+        accentHex: "#1d4ed8",
+        getStats: () => ({
+          passed: state.passed.filter(Boolean).length,
+          attempted: state.tried.filter(Boolean).length,
+          total: 8,
+          detailText: "進階提昇練習（估算 2 ＋ 計算 3 ＋ 陷阱應用 3）"
+        })
+      });
+    })();
+
+    // ========== 第三層：拔尖挑戰（7 題）==========
+    (() => {
+      const state = { tried: Array(7).fill(false), passed: Array(7).fill(false) };
+
+      const puzzles = [
+        { qIdx: 0, src: "p.8 挑戰題", prompt: `第 1 題：把 2、3、4 填入 <span class="math-expr" style="font-size:1.05rem;"><span class="inline-num-input" style="display:inline-block; width:28px; height:26px; line-height:22px;">?</span>${fracHTML(1, "?")} <span class="op">×</span> <span>?</span></span>，使積<strong>最大</strong>，這個最大的積是多少？`, tn: 14, td: 1, hint: "分母放最小的數使真分數部分最大，再比較乘數放 3 和放 4 哪種積較大！" },
+        { qIdx: 1, src: "p.13 挑戰題", prompt: `第 2 題：<span class="math-expr" style="font-size:1.05rem;">${fracHTML(4, "?")} <span class="op">×</span> ${fracHTML(3, 8)} <span class="op">=</span> ${fracHTML(1, 10)}</span>，方格「?」內應填多少？`, tn: 15, td: 1, hint: "先把左邊的 4 與 8 約分，再把右邊十分之一擴分令兩邊分子相同。" },
+        { qIdx: 2, src: "p.19 挑戰題", prompt: `第 3 題：<span class="math-expr" style="font-size:1.05rem;">${fracHTML(4, 5)} <span class="op">×</span> ${fracHTML("?", 3)} <span class="op">×</span> ${mixedHTML(2, 1, 2)} <span class="op">=</span> ${mixedHTML(1, 1, 3)}</span>，方格「?」內應填多少？`, tn: 2, td: 1, hint: "先把左右兩邊的帶分數都化為假分數，並約分左邊所有已知的數字。" }
+      ];
+
+      document.getElementById("l3-puzzle").innerHTML = puzzles.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span></div>
+          <p style="margin-top:0;">${q.prompt}</p>
+          <div class="quiz-row">
+            <span>答案：</span>
+            ${renderFracInputHTML(`l3_p_${i}`)}
+            <button type="button" class="btn btn-sm" onclick="l3CheckPuzzle(${i})">檢查</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="l3HintPuzzle(${i})">提示</button>
+          </div>
+          <div class="feedback" id="l3_p_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l3CheckPuzzle = (i) => {
+        const q = puzzles[i];
+        const inp = readFracInput(`l3_p_${i}`);
+        const res = checkFractionAnswer(inp.w, inp.n, inp.d, q.tn, q.td);
+        if (res.status !== "empty") {
+          state.tried[q.qIdx] = true;
+          state.passed[q.qIdx] = res.status === "exact";
+        }
+        const fb = document.getElementById(`l3_p_${i}_fb`);
+        fb.className = `feedback show ${res.status === "exact" ? "ok" : res.status === "unsimplified" ? "warn" : "err"}`;
+        fb.innerHTML = res.message + (res.status === "exact" ? ` 正確答案：${formatMixedHTML(q.tn, q.td)}` : "");
+      };
+
+      window.l3HintPuzzle = (i) => {
+        const q = puzzles[i];
+        const fb = document.getElementById(`l3_p_${i}_fb`);
+        fb.className = "feedback show warn";
+        if (!state.tried[q.qIdx]) {
+          fb.innerHTML = "🔒 請先自己試著輸入答案並按「檢查」至少一次，才能解鎖策略提示！";
+          return;
+        }
+        fb.innerHTML = `💡 <strong>策略提示：</strong>${q.hint}`;
+      };
+
+      const cross = [
+        { qIdx: 3, src: "p.9 解難訓練", text: `第 4 題：芷柔星期一至星期三每天用去<strong>餘下零用錢的一半</strong>，最後餘下 ${mixedHTML(10, 2, 5)} 元。她原有零用錢多少元？`, unit: "元", tn: 416, td: 5, hint: "從最後餘下（1 份）倒推畫棒條圖：星期三用 1 份，星期二用 2 份，星期一用 4 份，看看共有幾份？" },
+        { qIdx: 4, src: "p.22 練習 13 ⑮", text: `第 5 題：長方形 Q 長 20 厘米、闊 ${mixedHTML(12, 1, 2)} 厘米。長方形 P 的長是 Q 的 ${fracHTML(4, 5)}，且兩者闊度相同。長方形 P 的面積是多少平方厘米？`, unit: "平方厘米", tn: 200, td: 1, hint: "先算出長方形 P 的長，再乘以相同闊度。" },
+        { qIdx: 5, src: "p.22 練習 13 ⑭", text: `第 6 題：做一條手鏈需魚絲 ${fracHTML(3, 10)} 米，做一條項鏈需用手鏈的 ${mixedHTML(2, 2, 3)} 倍。做 <strong>3 條項鏈</strong>共需魚絲多少米？`, unit: "米", tn: 12, td: 5, hint: "三連乘：手鏈米數 × 倍數 × 3 條，最後化為最簡帶分數。" },
+        { qIdx: 6, src: "p.25 單元練習 ⑱", text: `第 7 題：工人編織每平方米地毯需 3 小時。他編織長 2 米、闊 ${mixedHTML(1, 1, 8)} 米的地毯，期間吃午餐用 1 小時。由開始至完成<strong>連午餐共需多少小時</strong>？`, unit: "小時", tn: 31, td: 4, hint: "① 先求地毯面積 → ② 乘以每平方米 3 小時 → ③ 千萬別漏加午餐 1 小時！" }
+      ];
+
+      document.getElementById("l3-cross").innerHTML = cross.map((q, i) => `
+        <div class="quiz-item">
+          <div style="margin-bottom:6px;"><span class="tag">${q.src}</span></div>
+          <p style="margin-top:0;">${q.text}</p>
+          <div class="quiz-row">
+            <span>答案：</span>
+            ${renderFracInputHTML(`l3_x_${i}`)}
+            <span>${q.unit}</span>
+            <button type="button" class="btn btn-sm" onclick="l3CheckCross(${i})">檢查</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="l3HintCross(${i})">提示</button>
+          </div>
+          <div class="feedback" id="l3_x_${i}_fb"></div>
+        </div>
+      `).join("");
+
+      window.l3CheckCross = (i) => {
+        const q = cross[i];
+        const inp = readFracInput(`l3_x_${i}`);
+        const res = checkFractionAnswer(inp.w, inp.n, inp.d, q.tn, q.td);
+        if (res.status !== "empty") {
+          state.tried[q.qIdx] = true;
+          state.passed[q.qIdx] = res.status === "exact";
+        }
+        const fb = document.getElementById(`l3_x_${i}_fb`);
+        fb.className = `feedback show ${res.status === "exact" ? "ok" : res.status === "unsimplified" ? "warn" : "err"}`;
+        fb.innerHTML = res.message + (res.status === "exact" ? ` 正確答案：${formatMixedHTML(q.tn, q.td)} ${q.unit}` : "");
+      };
+
+      window.l3HintCross = (i) => {
+        const q = cross[i];
+        const fb = document.getElementById(`l3_x_${i}_fb`);
+        fb.className = "feedback show warn";
+        if (!state.tried[q.qIdx]) {
+          fb.innerHTML = "🔒 請先自己試著輸入答案並按「檢查」至少一次，才能解鎖策略提示！";
+          return;
+        }
+        fb.innerHTML = `💡 <strong>策略提示：</strong>${q.hint}`;
+      };
+
+      mountCertWidget("cert-mount-L3", {
+        code: "L3",
+        lessonTitle: "分層練習（三）：拔尖挑戰版",
+        accentHex: "#6d28d9",
+        getStats: () => ({
+          passed: state.passed.filter(Boolean).length,
+          attempted: state.tried.filter(Boolean).length,
+          total: 7,
+          detailText: "拔尖挑戰練習（逆推極值 3 ＋ 跨單元實戰 4）"
+        })
+      });
+    })();
+  </script>
+</body>
+</html>
